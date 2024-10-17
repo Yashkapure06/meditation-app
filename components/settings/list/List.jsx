@@ -4,7 +4,7 @@ import styles from "./list.style";
 import { Image } from "react-native";
 import { useRouter } from "expo-router";
 import { icons } from "../../../constants";
-const List = () => {
+const List = ({ handleLogout }) => {
   const router = useRouter();
   const settings = [
     {
@@ -54,6 +54,21 @@ const List = () => {
           </View>
         </TouchableOpacity>
       ))}
+      <TouchableOpacity style={styles.containerlogout} onPress={handleLogout}>
+        <View style={styles.logoContainer}>
+          <Image
+            source={icons.left}
+            resizeMode="cover"
+            style={styles.logImage}
+          />
+        </View>
+
+        <View style={styles.textContainer}>
+          <Text style={styles.jobName} numberOfLines={1}>
+            Logout
+          </Text>
+        </View>
+      </TouchableOpacity>
     </>
   );
 };

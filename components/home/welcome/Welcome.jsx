@@ -17,10 +17,11 @@ const jobTypes = ["Full-time", "Part-time", "Contractor"];
 const Welcome = ({ userDetails }) => {
   const router = useRouter();
   const [activeJobType, setActiveJobType] = useState("Full-time");
+  console.log("userDetails", userDetails?.userName);
   return (
     <View>
       <View style={styles.container}>
-        <Text style={styles.userName}>Hello Richaa!</Text>
+        <Text style={styles.userName}>Hello {userDetails?.userName}!</Text>
         <Text style={styles.welcomeMessage}>Find your perfect meditation</Text>
       </View>
 

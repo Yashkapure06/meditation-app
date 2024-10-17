@@ -14,11 +14,13 @@ import { icons, SIZES } from "../../../constants";
 
 const jobTypes = ["Full-time", "Part-time", "Contractor"];
 
-const SettingHeader = () => {
+const SettingHeader = ({ userDetails }) => {
   return (
     <View>
       <View style={styles.container}>
-        <Text style={styles.userName}>Hello Yash</Text>
+        {userDetails && (
+          <Text style={styles.userName}>Hello {userDetails.userName}!</Text>
+        )}
         <Text style={styles.welcomeMessage}>
           Would you like to change any settings?
         </Text>

@@ -9,26 +9,27 @@ import {
   ScreenHeaderBtn,
   Welcome,
 } from "../components";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 const Home = () => {
   const router = useRouter();
-  // const [searchTerm, setSearchTerm] = useState("");
-  // const [userDetails, setUserDetails] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [userDetails, setUserDetails] = useState(null);
 
-  // useEffect(() => {
-  //   loadUserDetails();
-  // }, []);
+  useEffect(() => {
+    loadUserDetails();
+  }, []);
 
-  // const loadUserDetails = async () => {
-  //   const user = await AsyncStorage.getItem("userDetails");
-  //   console.log("user", user);
-  //   setUserDetails(user);
-  // };
+  const loadUserDetails = async () => {
+    const user = await AsyncStorage.getItem("userDetails");
+    console.log("user", user);
+    setUserDetails(user);
+  };
 
-  // const handleLogout = async () => {
-  //   await AsyncStorage.removeItem("userDetails");
-  //   navigation.replace("Login");
-  // };
+  const handleLogout = async () => {
+    await AsyncStorage.removeItem("userDetails");
+    navigation.replace("Login");
+  };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.lightWhite }}>
@@ -61,7 +62,7 @@ const Home = () => {
             padding: SIZES.medium,
           }}
         >
-          <Welcome />
+          <Welcome userDetails={userDetails ? JSON.parse(userDetails) : null} />
 
           <PopularMeditation />
           <DailyMeditation />
