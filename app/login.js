@@ -13,15 +13,15 @@ const Login = () => {
 
   const handleLogin = async () => {
     // Check if any fields are empty
-    if (!userName || !email || !password) {
-      Alert.alert("Validation Error", "Please fill in all fields.");
-      return; // Stop further execution if validation fails
-    }
+    // if (!userName || !email || !password) {
+    //   Alert.alert("Validation Error", "Please fill in all fields.");
+    //   return; // Stop further execution if validation fails
+    // }
 
     // If all fields are filled, perform login logic
-    const userDetails = { userName, email, token: "sample-token" };
-    await AsyncStorage.setItem("userDetails", JSON.stringify(userDetails));
-    console.log("User logged in:", userDetails);
+    // const userDetails = { userName, email, token: "sample-token" };
+    // await AsyncStorage.setItem("userDetails", JSON.stringify(userDetails));
+    // console.log("User logged in:", userDetails);
 
     // Navigate to Home
     router.push("/home");

@@ -12,23 +12,23 @@ import {
 
 const Home = () => {
   const router = useRouter();
-  const [searchTerm, setSearchTerm] = useState("");
-  const [userDetails, setUserDetails] = useState(null);
+  // const [searchTerm, setSearchTerm] = useState("");
+  // const [userDetails, setUserDetails] = useState(null);
 
-  useEffect(() => {
-    loadUserDetails();
-  }, []);
+  // useEffect(() => {
+  //   loadUserDetails();
+  // }, []);
 
-  const loadUserDetails = async () => {
-    const user = await AsyncStorage.getItem("userDetails");
-    console.log("user", user);
-    setUserDetails(user);
-  };
+  // const loadUserDetails = async () => {
+  //   const user = await AsyncStorage.getItem("userDetails");
+  //   console.log("user", user);
+  //   setUserDetails(user);
+  // };
 
-  const handleLogout = async () => {
-    await AsyncStorage.removeItem("userDetails");
-    navigation.replace("Login");
-  };
+  // const handleLogout = async () => {
+  //   await AsyncStorage.removeItem("userDetails");
+  //   navigation.replace("Login");
+  // };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.lightWhite }}>
