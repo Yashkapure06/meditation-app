@@ -1,0 +1,46 @@
+import React from "react";
+import { useRouter } from "expo-router";
+import { View, Text, TouchableOpacity, ActivityIndicator } from "react-native";
+
+import styles from "./dailymeditation.style";
+import { COLORS } from "../../../constants";
+import NearbyJobCard from "../../common/cards/nearby/NearbyJobCard";
+import useFetch from "../../../hook/useFetch";
+
+const DailyMeditation = () => {
+  const router = useRouter();
+  const { isLoading, error, bestMeditations } = useFetch("search", {
+    query: "",
+    num_pages: "1",
+  });
+  return (
+    <View style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>Daily Meditation</Text>
+        <TouchableOpacity>
+          {/* <Text style={styles.headerBtn}>Show all</Text> */}
+        </TouchableOpacity>
+      </View>
+
+      <View style={styles.cardsContainer}>
+        {isLoading ? (
+          <ActivityIndicator size="large" color={COLORS.primary} />
+        ) : error ? (
+          <Text>Something went wrong</Text>
+        ) : (
+          bestMeditations?.map((meditation) => (
+            <NearbyJobCard
+              meditation={meditation}
+              key={`meditation-${meditation.id}`}
+              handleNavigate={() =>
+                router.push(`/meditation-details/${meditation.id}`)
+              }
+            />
+          ))
+        )}
+      </View>
+    </View>
+  );
+};
+
+export default DailyMeditation;
