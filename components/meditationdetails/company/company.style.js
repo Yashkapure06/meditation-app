@@ -22,10 +22,10 @@ const styles = StyleSheet.create({
     borderRadius: SIZES.large,
     height: "100%",
   },
-  jobTitleBox: {
+  meditationTitleBox: {
     marginTop: SIZES.small,
   },
-  jobTitle: {
+  meditationTitle: {
     fontSize: SIZES.large,
     color: COLORS.primary,
     fontFamily: FONT.bold,
@@ -42,17 +42,17 @@ const styles = StyleSheet.create({
     color: COLORS.primary,
     fontFamily: FONT.medium,
   },
-  locationBox: {
+  durationBox: {
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
   },
-  locationImage: {
+  durationImage: {
     width: 14,
     height: 14,
-    // tintColor: COLORS.gray,
+    position: "relative",
   },
-  locationName: {
+  durationName: {
     fontSize: SIZES.medium - 2,
     color: COLORS.gray,
     fontFamily: FONT.regular,

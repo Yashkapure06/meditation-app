@@ -23,13 +23,13 @@ const Reminder = ({ item, deleteReminder }) => {
       </View>
 
       <View style={styles.textContainer}>
-        <Text style={styles.jobName} numberOfLines={1}>
+        <Text style={styles.meditationName} numberOfLines={1}>
           {item.description}
         </Text>
-        <Text style={styles.jobName} numberOfLines={1}>
+        <Text style={styles.meditationName} numberOfLines={1}>
           {item.date}
         </Text>
-        <Text style={styles.jobName} numberOfLines={1}>
+        <Text style={styles.meditationName} numberOfLines={1}>
           {item.time}
         </Text>
       </View>

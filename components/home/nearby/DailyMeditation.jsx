@@ -4,7 +4,7 @@ import { View, Text, TouchableOpacity, ActivityIndicator } from "react-native";
 
 import styles from "./dailymeditation.style";
 import { COLORS } from "../../../constants";
-import NearbyJobCard from "../../common/cards/nearby/NearbyJobCard";
+import DailyMeditationCard from "../../common/cards/nearby/DailyMeditationCard";
 import useFetch from "../../../hook/useFetch";
 
 const DailyMeditation = () => {
@@ -29,7 +29,7 @@ const DailyMeditation = () => {
           <Text>Something went wrong</Text>
         ) : (
           bestMeditations?.map((meditation) => (
-            <NearbyJobCard
+            <DailyMeditationCard
               meditation={meditation}
               key={`meditation-${meditation.id}`}
               handleNavigate={() =>

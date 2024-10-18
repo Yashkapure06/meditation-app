@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
     marginHorizontal: SIZES.medium,
     marginTop: SIZES.medium,
   },
-  jobName: {
+  meditationName: {
     fontSize: SIZES.medium,
     fontFamily: "DMBold",
     color: COLORS.primary,

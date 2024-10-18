@@ -26,11 +26,7 @@ const Home = () => {
     setUserDetails(user);
   };
 
-  const handleLogout = async () => {
-    await AsyncStorage.removeItem("userDetails");
-    navigation.replace("Login");
-  };
-
+ 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.lightWhite }}>
       <Stack.Screen

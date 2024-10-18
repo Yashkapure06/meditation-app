@@ -5,7 +5,6 @@ import {
   SafeAreaView,
   ScrollView,
   TouchableOpacity,
-  Button,
   Platform,
 } from "react-native";
 import { Stack } from "expo-router";
@@ -17,12 +16,15 @@ import { COLORS, SIZES } from "../../constants";
 import { Reminder } from "../../components";
 
 const DailyReminders = () => {
+  // TODO: NEED TO IMPLEMENT FIREBASE NOTIFICATIONS
+
   const [reminders, setReminders] = useState([]);
-  const [selectedDate, setSelectedDate] = useState(null); // Track the selected date
+  const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState(new Date());
   const [showTimePicker, setShowTimePicker] = useState(false);
+  const [userDetails, setUserDetails] = useState(null);
 
-  // Notification setup
+  // notification
   const setupNotifications = async () => {
     const { status } = await Notifications.requestPermissionsAsync();
     if (status !== "granted") {
@@ -38,9 +40,18 @@ const DailyReminders = () => {
     });
   };
 
+  useEffect(() => {}, []);
+
+  const loadUserDetails = async () => {
+    const user = await AsyncStorage.getItem("userDetails");
+    console.log("user", user);
+    setUserDetails(user);
+  };
+
   useEffect(() => {
     setupNotifications();
-    loadAllReminders(); // Load all reminders on screen load
+    loadAllReminders();
+    loadUserDetails();
   }, []);
 
   const loadAllReminders = async () => {
@@ -56,15 +67,14 @@ const DailyReminders = () => {
   };
 
   const scheduleNotification = async (reminder) => {
-    const trigger = new Date(reminder.triggerDate); // Use the full trigger date
-    console.log("Trigger Date", trigger);
+    const trigger = new Date(reminder.triggerDate);
     try {
       const notificationId = await Notifications.scheduleNotificationAsync({
         content: {
           title: "Reminder",
           body: reminder.description,
         },
-        trigger: { date: trigger }, // Ensure proper date & time for the trigger
+        trigger: { date: trigger },
       });
       console.log("Scheduled notification with ID:", notificationId);
 
@@ -77,7 +87,6 @@ const DailyReminders = () => {
 
   const handleAddReminder = async () => {
     try {
-      // Check if date and time are selected
       if (!selectedDate) {
         alert("Please select a date.");
         return;
@@ -88,25 +97,24 @@ const DailyReminders = () => {
         return;
       }
 
-      // Create a trigger date by combining selected date and time
       const triggerDate = new Date(selectedDate);
       triggerDate.setHours(
         selectedTime.getHours(),
         selectedTime.getMinutes(),
         0,
         0
-      ); // Set hours, minutes, seconds, and milliseconds
+      );
 
       const newReminder = {
         id: Date.now(),
-        date: selectedDate, // Already in YYYY-MM-DD format from Calendar
+        date: selectedDate,
         time: triggerDate.toLocaleTimeString([], {
           hour: "2-digit",
           minute: "2-digit",
           hour12: false,
-        }), // Get time in HH:mm format
-        description: "Hey Yash, Lets Start your workout!", // Adjust this as needed
-        triggerDate: triggerDate.toISOString(), // Store the full date and time for the trigger
+        }),
+        description: `Hey ${userDetails.userName}, it's time for your daily meditation!`,
+        triggerDate: triggerDate.toISOString(),
       };
 
       // Schedule the notification
@@ -115,7 +123,6 @@ const DailyReminders = () => {
       if (notificationId) {
         newReminder.notificationId = notificationId;
 
-        // Save the reminder to AsyncStorage
         let storedReminders = await AsyncStorage.getItem("reminders");
         storedReminders = storedReminders ? JSON.parse(storedReminders) : [];
         storedReminders.push(newReminder);
@@ -124,7 +131,6 @@ const DailyReminders = () => {
           JSON.stringify(storedReminders)
         );
 
-        // Reload reminders to reflect changes
         loadAllReminders();
       }
     } catch (error) {
@@ -160,7 +166,6 @@ const DailyReminders = () => {
 
   const handleTimeSelection = (event, selected) => {
     if (event.type === "set" && selected) {
-      // Update state with the selected time
       const currentTime = selected;
       setSelectedTime(currentTime);
       setShowTimePicker(false);
@@ -170,7 +175,7 @@ const DailyReminders = () => {
   };
 
   const handleDateSelection = (day) => {
-    setSelectedDate(day.dateString); // Store the selected date
+    setSelectedDate(day.dateString);
   };
 
   return (
@@ -184,9 +189,8 @@ const DailyReminders = () => {
       />
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={{ flex: 1, padding: SIZES.medium }}>
-          {/* Calendar */}
           <Calendar
-            onDayPress={handleDateSelection} // Select a date from the calendar
+            onDayPress={handleDateSelection}
             markedDates={
               selectedDate
                 ? { [selectedDate]: { selected: true, selectedColor: "blue" } }
@@ -194,8 +198,19 @@ const DailyReminders = () => {
             }
           />
 
-          {/* Time Picker Button */}
-          <Button title="Select Time" onPress={() => setShowTimePicker(true)} />
+          <TouchableOpacity
+            onPress={() => setShowTimePicker(true)}
+            style={{
+              padding: 10,
+              backgroundColor: COLORS.secondary,
+              borderRadius: 25,
+              marginTop: 20,
+            }}
+          >
+            <Text style={{ color: "#fff", textAlign: "center" }}>
+              Select Time
+            </Text>
+          </TouchableOpacity>
 
           {showTimePicker && (
             <DateTimePicker
@@ -207,7 +222,6 @@ const DailyReminders = () => {
             />
           )}
 
-          {/* Display Selected Date and Time */}
           <Text style={{ marginVertical: 10, fontSize: 18 }}>
             Selected Date: {selectedDate || "None"}
           </Text>
@@ -218,6 +232,23 @@ const DailyReminders = () => {
               minute: "2-digit",
             })}
           </Text>
+          <TouchableOpacity
+            onPress={() =>
+              handleAddReminder({
+                description: "Sample reminder",
+              })
+            }
+            style={{
+              padding: 10,
+              backgroundColor: COLORS.primary,
+              borderRadius: 25,
+              marginTop: 20,
+            }}
+          >
+            <Text style={{ color: "#fff", textAlign: "center" }}>
+              Add Reminder
+            </Text>
+          </TouchableOpacity>
 
           {/* Reminder List */}
           <Text style={{ marginVertical: 10, fontSize: 18 }}>
@@ -229,25 +260,6 @@ const DailyReminders = () => {
           ) : (
             <Text>No reminders added yet.</Text>
           )}
-
-          {/* Add Reminder Button */}
-          <TouchableOpacity
-            onPress={() =>
-              handleAddReminder({
-                description: "Sample reminder", // Placeholder description
-              })
-            }
-            style={{
-              padding: 10,
-              backgroundColor: COLORS.primary,
-              borderRadius: 5,
-              marginTop: 20,
-            }}
-          >
-            <Text style={{ color: "#fff", textAlign: "center" }}>
-              Add Reminder
-            </Text>
-          </TouchableOpacity>
         </View>
       </ScrollView>
     </SafeAreaView>

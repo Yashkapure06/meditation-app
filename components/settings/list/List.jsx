@@ -48,7 +48,7 @@ const List = ({ handleLogout }) => {
           </View>
 
           <View style={styles.textContainer}>
-            <Text style={styles.jobName} numberOfLines={1}>
+            <Text style={styles.meditationName} numberOfLines={1}>
               {setting?.title}
             </Text>
           </View>
@@ -64,7 +64,7 @@ const List = ({ handleLogout }) => {
         </View>
 
         <View style={styles.textContainer}>
-          <Text style={styles.jobName} numberOfLines={1}>
+          <Text style={styles.meditationName} numberOfLines={1}>
             Logout
           </Text>
         </View>

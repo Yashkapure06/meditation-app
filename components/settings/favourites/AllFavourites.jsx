@@ -4,7 +4,7 @@ import { View, Text, TouchableOpacity, ActivityIndicator } from "react-native";
 
 import styles from "./favourites.style";
 import { COLORS } from "../../../constants";
-import NearbyJobCard from "../../common/cards/nearby/NearbyJobCard";
+import DailyMeditationCard from "../../common/cards/nearby/DailyMeditationCard";
 import useFetch from "../../../hook/useFetch";
 
 const AllFavourites = ({ favorites, isLoading }) => {
@@ -26,7 +26,7 @@ const AllFavourites = ({ favorites, isLoading }) => {
           </Text>
         ) : (
           favorites?.map((meditation) => (
-            <NearbyJobCard
+            <DailyMeditationCard
               meditation={meditation}
               key={`meditation-${meditation.id}`}
               handleNavigate={() =>

@@ -1,9 +1,12 @@
 import { View, Text, TouchableOpacity, Image } from "react-native";
 
 import styles from "./popularjobcard.style";
-import { checkImageURL } from "../../../../utils";
 
-const PopularJobCard = ({ item, selectedMeditation, handleCardPress }) => {
+const PopularMeditationCard = ({
+  item,
+  selectedMeditation,
+  handleCardPress,
+}) => {
   return (
     <TouchableOpacity
       style={styles.container(selectedMeditation, item)}
@@ -26,7 +29,7 @@ const PopularJobCard = ({ item, selectedMeditation, handleCardPress }) => {
 
       <View style={styles.infoContainer}>
         <Text
-          style={styles.jobName(selectedMeditation, item)}
+          style={styles.meditationName(selectedMeditation, item)}
           numberOfLines={1}
         >
           {item.title}
@@ -42,4 +45,4 @@ const PopularJobCard = ({ item, selectedMeditation, handleCardPress }) => {
   );
 };
 
-export default PopularJobCard;
+export default PopularMeditationCard;

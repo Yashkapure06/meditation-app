@@ -1,9 +1,8 @@
 import { View, Text, TouchableOpacity, Image } from "react-native";
 
-import styles from "./nearbyjobcard.style";
-import { checkImageURL } from "../../../../utils";
+import styles from "./dailymeditationcard.style";
 
-const NearbyJobCard = ({ meditation, handleNavigate }) => {
+const DailyMeditationCard = ({ meditation, handleNavigate }) => {
   return (
     <TouchableOpacity style={styles.container} onPress={handleNavigate}>
       <TouchableOpacity style={styles.logoContainer}>
@@ -17,7 +16,7 @@ const NearbyJobCard = ({ meditation, handleNavigate }) => {
       </TouchableOpacity>
 
       <View style={styles.textContainer}>
-        <Text style={styles.jobName} numberOfLines={1}>
+        <Text style={styles.meditationName} numberOfLines={1}>
           {meditation?.title}
         </Text>
 
@@ -28,4 +27,4 @@ const NearbyJobCard = ({ meditation, handleNavigate }) => {
   );
 };
 
-export default NearbyJobCard;
+export default DailyMeditationCard;

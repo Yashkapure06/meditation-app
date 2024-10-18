@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
   infoContainer: {
     marginTop: SIZES.large,
   },
-  jobName: (selectedMeditation, item) => ({
+  meditationName: (selectedMeditation, item) => ({
     fontSize: SIZES.large,
     fontFamily: FONT.medium,
     color: selectedMeditation === item.id ? COLORS.white : COLORS.primary,

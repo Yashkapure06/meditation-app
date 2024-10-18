@@ -76,6 +76,7 @@ const Login = () => {
           password={password}
           setPassword={setPassword}
           handleLogin={handleLogin}
+          isLogin={true}
         />
         {/* <Button title="Sign Up" onPress={() => router.push("/signup")} /> */}
       </View>

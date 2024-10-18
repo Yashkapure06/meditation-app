@@ -10,7 +10,7 @@ import {
 
 import styles from "./popularmeditation.style";
 import { COLORS, SIZES } from "../../../constants";
-import PopularJobCard from "../../common/cards/popular/PopularJobCard";
+import PopularMeditationCard from "../../common/cards/popular/PopularMeditationCard";
 import useFetch from "../../../hook/useFetch";
 
 const PopularMeditation = () => {
@@ -20,11 +20,11 @@ const PopularMeditation = () => {
     num_pages: "1",
   });
 
-  const [selectedJob, setSelectedJob] = useState();
+  const [selectedMeditation, setselectedMeditation] = useState();
 
   const handleCardPress = (item) => {
     router.push(`/meditation-details/${item.id}`);
-    setSelectedJob(item.id);
+    setselectedMeditation(item.id);
   };
 
   return (
@@ -46,9 +46,9 @@ const PopularMeditation = () => {
             data={data}
             key={data.id}
             renderItem={({ item }) => (
-              <PopularJobCard
+              <PopularMeditationCard
                 item={item}
-                selectedJob={selectedJob}
+                selectedMeditation={selectedMeditation}
                 handleCardPress={handleCardPress}
               />
             )}

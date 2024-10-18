@@ -6,14 +6,14 @@ import DailyMeditation from "./home/nearby/DailyMeditation";
 import PopularMeditation from "./home/popular/PopularMeditation";
 
 // job details screen
-import Company from "./jobdetails/company/Company";
-import { default as JobTabs } from "./jobdetails/tabs/Tabs";
-import { default as JobAbout } from "./jobdetails/about/About";
-import { default as JobFooter } from "./jobdetails/footer/Footer";
-import Specifics from "./jobdetails/specifics/Specifics";
+import Company from "./meditationdetails/company/Company";
+import { default as JobTabs } from "./meditationdetails/tabs/Tabs";
+import { default as JobAbout } from "./meditationdetails/about/About";
+import { default as JobFooter } from "./meditationdetails/footer/Footer";
+import Specifics from "./meditationdetails/specifics/Specifics";
 
 // common
-import NearbyJobCard from "./common/cards/nearby/NearbyJobCard";
+import DailyMeditationCard from "./common/cards/nearby/DailyMeditationCard";
 
 // setting
 import SettingHeader from "./settings/settings-header/SettingHeader";
@@ -32,7 +32,7 @@ export {
   JobAbout,
   JobFooter,
   Specifics,
-  NearbyJobCard,
+  DailyMeditationCard as NearbyJobCard,
   SettingHeader,
   List,
   AllFavourites,

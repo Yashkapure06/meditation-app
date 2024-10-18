@@ -132,9 +132,8 @@ const JobDetails = () => {
             <View style={{ padding: SIZES.medium, paddingBottom: 100 }}>
               <Company
                 companyLogo={meditationItem.image}
-                jobTitle={meditationItem.title}
-                companyName={meditationItem.employer_name}
-                location={meditationItem.duration}
+                meditationTitle={meditationItem.title}
+                duration={meditationItem.duration}
                 target={meditationItem.target}
               />
 
