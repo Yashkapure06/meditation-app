@@ -17,9 +17,7 @@ const DailyMeditation = () => {
     <View style={styles.container}>
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Daily Meditation</Text>
-        <TouchableOpacity>
-          {/* <Text style={styles.headerBtn}>Show all</Text> */}
-        </TouchableOpacity>
+        <TouchableOpacity></TouchableOpacity>
       </View>
 
       <View style={styles.cardsContainer}>
