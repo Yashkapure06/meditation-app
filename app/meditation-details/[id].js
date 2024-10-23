@@ -54,7 +54,10 @@ const JobDetails = () => {
 
       case "About":
         return (
-          <JobAbout info={meditationItem.description ?? "No data provided"} />
+          <JobAbout
+            title={meditationItem.title}
+            info={meditationItem.description ?? "No data provided"}
+          />
         );
 
       case "Instructions":

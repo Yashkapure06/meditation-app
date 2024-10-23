@@ -220,7 +220,7 @@ const useFetch = () => {
         "Send thoughts of love and kindness to yourself and others to foster positive emotions.",
       duration: "20 minutes",
       image:
-        "https://plus.unsplash.com/premium_photo-1669795609144-fbe0b8174263?q=80&w=1887&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        "https://images.unsplash.com/photo-1447452001602-7090c7ab2db3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       target: "compassion",
       instructions: [
         "Sit comfortably and close your eyes.",
@@ -237,7 +237,7 @@ const useFetch = () => {
         "Visualize a peaceful scene to calm your mind and enhance focus.",
       duration: "12 minutes",
       image:
-        "https://images.unsplash.com/photo-1560233075-4c1e2007908e?q=80&w=1915&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        "https://images.unsplash.com/photo-1506126613408-eca07ce68773?q=80&w=1999&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       target: "mental clarity",
       instructions: [
         "Find a quiet place and sit comfortably.",

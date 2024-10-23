@@ -32,7 +32,7 @@ const styles = StyleSheet.create({
   searchBtn: {
     backgroundColor: COLORS.primary,
     height: "100%",
-    width: "50%",
+    width: "100%",
     justifyContent: "center",
     alignItems: "center",
     borderRadius: SIZES.medium,
