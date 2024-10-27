@@ -16,8 +16,12 @@ import { COLORS, FONT, SIZES } from "../../constants";
 import { Reminder } from "../../components";
 // Import react-datepicker for web
 import DatePicker from "react-datepicker";
+import { useTheme } from "../../context/ThemeContext";
 
 const DailyReminders = () => {
+  const { theme } = useTheme();
+  const isDarkMode = theme === "dark";
+
   const [reminders, setReminders] = useState([]);
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState(new Date());
@@ -190,10 +194,21 @@ const DailyReminders = () => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.lightWhite }}>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        backgroundColor: isDarkMode ? COLORS.darkBackground : COLORS.lightWhite,
+      }}
+    >
       <Stack.Screen
         options={{
-          headerStyle: { backgroundColor: COLORS.lightWhite },
+          headerStyle: {
+            backgroundColor: isDarkMode
+              ? COLORS.darkBackground
+              : COLORS.lightWhite,
+          },
+          headerTintColor: isDarkMode ? COLORS.darkText : COLORS.lightText,
+
           headerShadowVisible: false,
           headerTitle: "Daily Reminders",
         }}
@@ -207,6 +222,21 @@ const DailyReminders = () => {
                 ? { [selectedDate]: { selected: true, selectedColor: "blue" } }
                 : {}
             }
+            style={{
+              borderColor: isDarkMode ? COLORS.darkText : COLORS.lightText,
+              borderWidth: 0.2,
+              borderRadius: SIZES.medium,
+              backgroundColor: isDarkMode
+                ? COLORS.darkBackground
+                : COLORS.lightWhite,
+              padding: SIZES.large,
+            }}
+            headerStyle={{
+              color: isDarkMode ? COLORS.darkText : COLORS.lightText,
+              backgroundColor: isDarkMode
+                ? COLORS.darkBackground
+                : COLORS.lightWhite,
+            }}
           />
 
           <TouchableOpacity
@@ -218,7 +248,12 @@ const DailyReminders = () => {
               marginTop: 20,
             }}
           >
-            <Text style={{ color: "#fff", textAlign: "center" }}>
+            <Text
+              style={{
+                color: "#fff",
+                textAlign: "center",
+              }}
+            >
               Select Time
             </Text>
           </TouchableOpacity>
@@ -266,10 +301,22 @@ const DailyReminders = () => {
               />
             ))}
 
-          <Text style={{ marginVertical: 10, fontSize: 18 }}>
+          <Text
+            style={{
+              marginVertical: 10,
+              fontSize: 18,
+              color: isDarkMode ? COLORS.darkText : COLORS.lightText,
+            }}
+          >
             Selected Date: {selectedDate || "None"}
           </Text>
-          <Text style={{ marginVertical: 10, fontSize: 18 }}>
+          <Text
+            style={{
+              marginVertical: 10,
+              fontSize: 18,
+              color: isDarkMode ? COLORS.darkText : COLORS.lightText,
+            }}
+          >
             Selected Time:{" "}
             {selectedTime.toLocaleTimeString([], {
               hour: "2-digit",

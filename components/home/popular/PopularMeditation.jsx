@@ -13,7 +13,7 @@ import { COLORS, SIZES } from "../../../constants";
 import PopularMeditationCard from "../../common/cards/popular/PopularMeditationCard";
 import useFetch from "../../../hook/useFetch";
 
-const PopularMeditation = () => {
+const PopularMeditation = ({ isDarkMode }) => {
   const router = useRouter();
   const { data, isLoading, error } = useFetch("search", {
     query: "React developer",
@@ -30,7 +30,16 @@ const PopularMeditation = () => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Popular Meditations</Text>
+        <Text
+          style={[
+            styles.headerTitle,
+            {
+              color: isDarkMode ? COLORS.darkText : COLORS.primary,
+            },
+          ]}
+        >
+          Popular Meditations
+        </Text>
         <TouchableOpacity></TouchableOpacity>
       </View>
 

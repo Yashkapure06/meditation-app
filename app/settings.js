@@ -5,8 +5,11 @@ import { router, Stack, useRouter } from "expo-router";
 import { ScrollView } from "react-native";
 import { List, SettingHeader } from "../components";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useTheme } from "../context/ThemeContext";
 
 const Settings = () => {
+  const { theme } = useTheme();
+  const isDarkMode = theme === "dark";
   const router = useRouter();
   const [userDetails, setUserDetails] = useState(null);
 
@@ -26,11 +29,21 @@ const Settings = () => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.lightWhite }}>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        backgroundColor: isDarkMode ? COLORS.darkBackground : COLORS.lightWhite,
+      }}
+    >
       <Stack.Screen
         options={{
-          headerStyle: { backgroundColor: COLORS.lightWhite },
+          headerStyle: {
+            backgroundColor: isDarkMode
+              ? COLORS.darkBackground
+              : COLORS.lightWhite,
+          },
           headerShadowVisible: false,
+          headerTintColor: isDarkMode ? COLORS.darkText : COLORS.lightText,
 
           headerTitle: "Settings",
         }}
@@ -43,6 +56,7 @@ const Settings = () => {
           }}
         >
           <SettingHeader
+            isDarkMode={isDarkMode}
             userDetails={userDetails ? JSON.parse(userDetails) : null}
           />
           <List handleLogout={handleLogout} />

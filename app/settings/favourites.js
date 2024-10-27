@@ -1,19 +1,15 @@
 import React, { useEffect, useState } from "react";
-import {
-  FlatList,
-  Image,
-  SafeAreaView,
-  ScrollView,
-  Text,
-  View,
-} from "react-native";
+import { SafeAreaView, ScrollView } from "react-native";
 import { COLORS, icons, SIZES } from "../../constants";
 import { Stack, useRouter } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AllFavourites, ScreenHeaderBtn } from "../../components";
 import useFetch from "../../hook/useFetch";
+import { useTheme } from "../../context/ThemeContext";
 
 const Favourites = () => {
+  const { theme } = useTheme();
+  const isDarkMode = theme === "dark";
   const router = useRouter();
   const [favorites, setFavorites] = useState([]);
   const { isLoading } = useFetch();
@@ -30,41 +26,26 @@ const Favourites = () => {
     }
   };
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.lightWhite }}>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        backgroundColor: isDarkMode ? COLORS.darkBackground : COLORS.lightWhite,
+      }}
+    >
       <Stack.Screen
         options={{
-          headerStyle: { backgroundColor: COLORS.lightWhite },
+          headerStyle: {
+            backgroundColor: isDarkMode
+              ? COLORS.darkBackground
+              : COLORS.lightWhite,
+          },
+          headerTintColor: isDarkMode ? COLORS.darkText : COLORS.lightText,
           headerShadowVisible: false,
-          headerLeft: () => (
-            <ScreenHeaderBtn
-              iconUrl={icons.left}
-              dimension="60%"
-              handlePress={() => {
-                router.back();
-              }}
-            />
-          ),
           headerTitle: "My Favourites",
         }}
       />
       <ScrollView showsVerticalScrollIndicator={false}>
         <AllFavourites favorites={favorites} isLoading={isLoading} />
-        {/* <View
-          style={{
-            flex: 1,
-            padding: SIZES.medium,
-          }}
-        >
-          {favorites.length > 0 ? (
-            <FlatList
-              data={favorites}
-              keyExtractor={(item) => item.id.toString()}
-              renderItem={renderFavoriteItem}
-            />
-          ) : (
-            <Text>No favorite items found.</Text>
-          )}
-        </View> */}
       </ScrollView>
     </SafeAreaView>
   );

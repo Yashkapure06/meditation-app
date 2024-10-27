@@ -1,11 +1,11 @@
 import { View, Text, TouchableOpacity, Image, Linking } from "react-native";
 
 import styles from "./footer.style";
-import { icons } from "../../../constants";
+import { COLORS, icons } from "../../../constants";
 import { useEffect, useState } from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const Footer = ({ data }) => {
+const Footer = ({ data, isDarkMode }) => {
   const [isFavorite, setIsFavorite] = useState(false);
 
   useEffect(() => {
@@ -38,7 +38,12 @@ const Footer = ({ data }) => {
     }
   };
   return (
-    <View style={styles.container}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: isDarkMode ? COLORS.lightText : COLORS.lightWhite },
+      ]}
+    >
       <TouchableOpacity style={styles.likeBtn}>
         <Image
           source={isFavorite ? icons.heartFilled : icons.heartOutline}

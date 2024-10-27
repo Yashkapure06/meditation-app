@@ -10,8 +10,11 @@ import {
   Welcome,
 } from "../components";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useTheme } from "../context/ThemeContext";
 
 const Home = () => {
+  const { theme } = useTheme();
+  const isDarkMode = theme === "dark";
   const router = useRouter();
   const [searchTerm, setSearchTerm] = useState("");
   const [userDetails, setUserDetails] = useState(null);
@@ -26,12 +29,21 @@ const Home = () => {
     setUserDetails(user);
   };
 
- 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.lightWhite }}>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        backgroundColor: isDarkMode ? COLORS.darkBackground : COLORS.lightWhite,
+      }}
+    >
       <Stack.Screen
         options={{
-          headerStyle: { backgroundColor: COLORS.lightWhite },
+          headerStyle: {
+            backgroundColor: isDarkMode
+              ? COLORS.darkBackground
+              : COLORS.lightWhite,
+          },
+          headerTintColor: isDarkMode ? COLORS.darkText : COLORS.lightText,
           headerShadowVisible: false,
           headerLeft: () => (
             <ScreenHeaderBtn
@@ -58,10 +70,13 @@ const Home = () => {
             padding: SIZES.medium,
           }}
         >
-          <Welcome userDetails={userDetails ? JSON.parse(userDetails) : null} />
+          <Welcome
+            isDarkMode={isDarkMode}
+            userDetails={userDetails ? JSON.parse(userDetails) : null}
+          />
 
-          <PopularMeditation />
-          <DailyMeditation />
+          <PopularMeditation isDarkMode={isDarkMode} />
+          <DailyMeditation isDarkMode={isDarkMode} />
         </View>
       </ScrollView>
     </SafeAreaView>

@@ -13,6 +13,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFF",
     ...SHADOWS.medium,
     shadowColor: COLORS.white,
+    marginHorizontal: SIZES.medium,
   },
   logoContainer: {
     width: "100%",

@@ -7,7 +7,7 @@ import { COLORS } from "../../../constants";
 import DailyMeditationCard from "../../common/cards/nearby/DailyMeditationCard";
 import useFetch from "../../../hook/useFetch";
 
-const DailyMeditation = () => {
+const DailyMeditation = ({ isDarkMode }) => {
   const router = useRouter();
   const { isLoading, error, bestMeditations } = useFetch("search", {
     query: "",
@@ -16,7 +16,16 @@ const DailyMeditation = () => {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Daily Meditation</Text>
+        <Text
+          style={[
+            styles.headerTitle,
+            {
+              color: isDarkMode ? COLORS.darkText : COLORS.primary,
+            },
+          ]}
+        >
+          Daily Meditation
+        </Text>
         <TouchableOpacity></TouchableOpacity>
       </View>
 

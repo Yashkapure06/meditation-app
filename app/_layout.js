@@ -4,6 +4,7 @@ import { Stack } from "expo-router";
 import { useFonts } from "expo-font";
 import { ActivityIndicator, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { ThemeProvider } from "../context/ThemeContext";
 
 export const unstable_settings = {
   // Ensure any route can link back to `/`
@@ -46,11 +47,13 @@ const Layout = () => {
   }
 
   return (
-    <Stack initialRouteName={isLoggedIn ? "home" : "login"}>
-      <Stack.Screen name="login" />
-      <Stack.Screen name="signup" />
-      <Stack.Screen name="home" />
-    </Stack>
+    <ThemeProvider>
+      <Stack initialRouteName={isLoggedIn ? "home" : "login"}>
+        <Stack.Screen name="login" />
+        <Stack.Screen name="signup" />
+        <Stack.Screen name="home" />
+      </Stack>
+    </ThemeProvider>
   );
 };
 

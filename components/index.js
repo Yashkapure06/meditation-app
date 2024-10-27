@@ -7,9 +7,9 @@ import PopularMeditation from "./home/popular/PopularMeditation";
 
 // job details screen
 import Company from "./meditationdetails/company/Company";
-import { default as JobTabs } from "./meditationdetails/tabs/Tabs";
-import { default as JobAbout } from "./meditationdetails/about/About";
-import { default as JobFooter } from "./meditationdetails/footer/Footer";
+import { default as Tabs } from "./meditationdetails/tabs/Tabs";
+import { default as About } from "./meditationdetails/about/About";
+import { default as Footer } from "./meditationdetails/footer/Footer";
 import Specifics from "./meditationdetails/specifics/Specifics";
 
 // common
@@ -28,9 +28,9 @@ export {
   DailyMeditation,
   PopularMeditation,
   Company,
-  JobTabs,
-  JobAbout,
-  JobFooter,
+  Tabs,
+  About,
+  Footer,
   Specifics,
   DailyMeditationCard as NearbyJobCard,
   SettingHeader,

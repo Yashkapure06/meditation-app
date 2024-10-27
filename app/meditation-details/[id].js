@@ -13,18 +13,22 @@ import {
 
 import {
   Company,
-  JobAbout,
-  JobFooter,
-  JobTabs,
+  About,
+  Footer,
+  Tabs,
   ScreenHeaderBtn,
   Specifics,
 } from "../../components";
 import { COLORS, icons, SIZES } from "../../constants";
 import useFetch from "../../hook/useFetch";
+import { useTheme } from "../../context/ThemeContext";
 
 const tabs = ["About", "Instructions"];
 
-const JobDetails = () => {
+const MeditationDetails = () => {
+  const { theme } = useTheme();
+  const isDarkMode = theme === "dark";
+
   const router = useRouter();
   const params = useGlobalSearchParams();
   const id = params.id;
@@ -54,7 +58,7 @@ const JobDetails = () => {
 
       case "About":
         return (
-          <JobAbout
+          <About
             title={meditationItem.title}
             info={meditationItem.description ?? "No data provided"}
           />
@@ -94,19 +98,23 @@ const JobDetails = () => {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.lightWhite }}>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        backgroundColor: isDarkMode ? COLORS.darkBackground : COLORS.lightWhite,
+      }}
+    >
       <Stack.Screen
         options={{
-          headerStyle: { backgroundColor: COLORS.lightWhite },
+          headerStyle: {
+            backgroundColor: isDarkMode
+              ? COLORS.darkBackground
+              : COLORS.lightWhite,
+          },
+          headerTintColor: isDarkMode ? COLORS.darkText : COLORS.lightText,
+
           headerShadowVisible: false,
-          headerBackVisible: false,
-          headerLeft: () => (
-            <ScreenHeaderBtn
-              iconUrl={icons.left}
-              dimension="60%"
-              handlePress={() => router.back()}
-            />
-          ),
+
           headerRight: () => (
             <ScreenHeaderBtn
               iconUrl={icons.share}
@@ -134,13 +142,14 @@ const JobDetails = () => {
           ) : (
             <View style={{ padding: SIZES.medium, paddingBottom: 100 }}>
               <Company
+                isDarkMode={isDarkMode}
                 companyLogo={meditationItem.image}
                 meditationTitle={meditationItem.title}
                 duration={meditationItem.duration}
                 target={meditationItem.target}
               />
 
-              <JobTabs
+              <Tabs
                 tabs={tabs}
                 activeTab={activeTab}
                 setActiveTab={setActiveTab}
@@ -151,10 +160,10 @@ const JobDetails = () => {
           )}
         </ScrollView>
 
-        <JobFooter data={meditationItem} />
+        <Footer isDarkMode={isDarkMode} data={meditationItem} />
       </>
     </SafeAreaView>
   );
 };
 
-export default JobDetails;
+export default MeditationDetails;
