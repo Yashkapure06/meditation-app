@@ -2,7 +2,7 @@ import ScreenHeaderBtn from "./common/header/ScreenHeaderBtn";
 
 // home screen
 import Welcome from "./home/welcome/Welcome";
-import DailyMeditation from "./home/nearby/DailyMeditation";
+import DailyMeditation from "./home/dailymeditation/DailyMeditation";
 import PopularMeditation from "./home/popular/PopularMeditation";
 
 // job details screen
