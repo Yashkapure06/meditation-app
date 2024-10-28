@@ -13,7 +13,7 @@ import { default as Footer } from "./meditationdetails/footer/Footer";
 import Specifics from "./meditationdetails/specifics/Specifics";
 
 // common
-import DailyMeditationCard from "./common/cards/nearby/DailyMeditationCard";
+import DailyMeditationCard from "./common/cards/dailymeditation/DailyMeditationCard";
 
 // setting
 import SettingHeader from "./settings/settings-header/SettingHeader";

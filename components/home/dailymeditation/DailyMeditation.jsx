@@ -4,7 +4,7 @@ import { View, Text, TouchableOpacity, ActivityIndicator } from "react-native";
 
 import styles from "./dailymeditation.style";
 import { COLORS } from "../../../constants";
-import DailyMeditationCard from "../../common/cards/nearby/DailyMeditationCard";
+import DailyMeditationCard from "../../common/cards/dailymeditation/DailyMeditationCard";
 import useFetch from "../../../hook/useFetch";
 
 const DailyMeditation = ({ isDarkMode }) => {
